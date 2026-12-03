@@ -54,7 +54,7 @@ As imagens **não estão neste repositório**. Para obtê-las, baixe a base na p
 
 **Bibliotecas:** TensorFlow/Keras, OpenCV, NumPy, pandas, scikit-learn, Matplotlib, seaborn e Flask (interface web).
 
-**Aplicação web:** `app.py` expõe uma API Flask que recebe a imagem, aplica o mesmo pré-processamento, roda o modelo e devolve a classe e a confiança, que também são escritas sobre a imagem. A página `web/index.html` faz o upload e mostra o resultado.
+**Aplicação web:** `app.py` expõe uma API Flask que recebe a imagem, aplica o mesmo pré-processamento e devolve a classe e a probabilidade de fratura. A imagem é processada em memória e não é gravada em disco. A página `web/index.html` permite arrastar ou escolher a radiografia e mostra o resultado com a probabilidade em relação ao limiar de 50%.
 
 ## Resultados
 
@@ -93,7 +93,18 @@ Para medir o desempenho em radiografias novas, o mesmo modelo foi avaliado na pa
 
 ![Matriz de confusão na pasta val](docs/matriz_confusao_val.png)
 
-Esse é o número mais próximo do desempenho real, com a ressalva de que as 600 imagens vêm de apenas 13 radiografias originais.
+Esse é o número mais próximo do desempenho real, com a ressalva de que as 600 imagens vêm de apenas 13 radiografias originais. A média também esconde uma variação grande: conforme a radiografia original, o modelo acerta de 55% a 100% das rotações nas imagens com fratura e de 66% a 100% nas imagens sem fratura.
+
+### Teste com imagens da internet
+
+Para ver como o modelo se comporta fora da base, ele foi testado em 11 radiografias de membros superiores encontradas na internet (6 com fratura e 5 sem). Essas imagens não estão no repositório.
+
+| Modelo | Com fratura | Sem fratura | Total |
+|---|---|---|---|
+| Modelo publicado (`modelo_fraturas.keras`) | 3 de 6 | 0 de 5 | 3 de 11 |
+| Modelo usado na apresentação do TCC | 3 de 6 | 1 de 5 | 4 de 11 |
+
+Os dois modelos praticamente não acertam fora da base. Quase todas as imagens sem fratura foram classificadas como fratura, muitas com probabilidade acima de 85%. A amostra é pequena, mas o resultado é claro o bastante para mostrar que o modelo não generaliza para imagens de outras fontes.
 
 ### Cenários testados no TCC
 
@@ -114,6 +125,8 @@ O artigo do TCC registra nove combinações de épocas e de percentual separado 
 ## Aprendizados e limitações
 
 - **Vazamento de dados:** a principal lição do projeto. Quando a base já vem aumentada, a divisão entre treino e teste precisa ser feita por radiografia original, não por arquivo. A diferença entre 93,7% e 82,7% mostra o tamanho do efeito.
+- **A demonstração também precisa de dados novos:** na apresentação do TCC, a maioria das imagens testadas na interface saiu da própria pasta de treino, e o modelo respondia com quase 100% de confiança. Ao testar com imagens da internet, o desempenho caiu para 4 acertos em 11. Uma demonstração só mostra o desempenho real quando usa imagens que o modelo nunca viu.
+- **Generalização:** o modelo funciona razoavelmente em imagens parecidas com as da base (82,7%), mas não em radiografias de outras fontes (3 de 11). Ele erra com probabilidade alta, então o valor exibido na interface não indica se a resposta está certa.
 - **Base pequena:** cerca de 191 radiografias originais no total. As rotações aumentam o volume, mas não a variedade de pacientes, equipamentos e tipos de fratura.
 - **Desbalanceamento:** o treino é equilibrado (4.480 contra 4.383), mas na pasta `val` há 360 imagens com fratura contra 240 sem, e só 4 radiografias originais sem fratura.
 - **Resolução baixa:** reduzir para 32 x 32 pixels descarta detalhes finos, justamente onde estão fraturas pequenas.
@@ -164,7 +177,7 @@ python avaliar.py --modelo modelo/modelo_fraturas.keras --salvar-figura docs/mat
 python app.py
 ```
 
-Acesse `http://127.0.0.1:5000`, escolha uma radiografia e clique em Upload. Para ativar o modo de depuração do Flask, defina `FLASK_DEBUG=1`.
+Acesse `http://127.0.0.1:5000`, arraste ou escolha uma radiografia e clique em Analisar. Para ativar o modo de depuração do Flask, defina `FLASK_DEBUG=1`.
 
 ## Autor
 

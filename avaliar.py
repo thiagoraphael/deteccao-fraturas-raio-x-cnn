@@ -25,8 +25,10 @@ def carregar_imagens(pasta):
     for nome_classe, rotulo in LABELS.items():
         dir_classe = os.path.join(pasta, nome_classe)
         for arquivo in sorted(os.listdir(dir_classe)):
-            img = cv2.imread(os.path.join(dir_classe, arquivo))
+            # np.fromfile + imdecode em vez de cv2.imread, que falha no Windows com acentos no caminho
+            img = cv2.imdecode(np.fromfile(os.path.join(dir_classe, arquivo), np.uint8), cv2.IMREAD_COLOR)
             if img is None:
+                print(f"Aviso: não foi possível ler {os.path.join(dir_classe, arquivo)}; arquivo ignorado")
                 continue
             x.append(cv2.resize(img, IMG_SIZE) / 255.0)
             y.append(rotulo)

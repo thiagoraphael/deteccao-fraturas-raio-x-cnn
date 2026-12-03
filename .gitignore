@@ -7,8 +7,7 @@ data/
 *.nii.gz
 
 # Imagens geradas pela aplicação
-uploads/*
-!uploads/.gitkeep
+uploads/
 
 # Pesos do modelo (publicados como asset de Release)
 modelo/*
