@@ -42,3 +42,6 @@ desktop.ini
 
 # Cache de características (notebook v2)
 cache/
+
+# Saídas locais com radiografias (Grad-CAM): não publicar
+resultados_locais/
