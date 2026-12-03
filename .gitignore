@@ -1,0 +1,42 @@
+# Dados (radiografias): não publicar
+dataset/
+data/
+*.dcm
+*.dicom
+*.nii
+*.nii.gz
+
+# Imagens geradas pela aplicação
+uploads/*
+!uploads/.gitkeep
+
+# Pesos do modelo (publicados como asset de Release)
+modelo/*
+!modelo/.gitkeep
+*.keras
+*.h5
+*.hdf5
+*.ckpt
+*.pb
+checkpoints/
+
+# Ambientes virtuais
+venv/
+.venv/
+env/
+.env
+
+# Python e Jupyter
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Backup local dos arquivos originais do TCC
+_backup_original/
+
+# Sistema e editores
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/

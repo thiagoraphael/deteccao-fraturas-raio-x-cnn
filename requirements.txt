@@ -1,0 +1,17 @@
+# Testado com Python 3.12. Os modelos foram salvos com Keras 3.6.0.
+# As demais versões são as que foram validadas carregando e avaliando os
+# modelos em dezembro de 2026; as versões exatas usadas no TCC (2024) não
+# foram registradas.
+
+# Aplicação web (app.py)
+flask==3.1.3
+keras==3.6.0
+tensorflow==2.18.1
+opencv-python-headless==5.1.0.95
+numpy==2.0.2
+
+# Notebook de treino e avaliar.py
+pandas==3.1.2
+scikit-learn==1.9.1
+matplotlib==3.11.2
+seaborn==0.13.2
